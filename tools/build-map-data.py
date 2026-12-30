@@ -96,13 +96,21 @@ def family(name):
     return SAME_MAP.get(base, base)
 
 
+def youtube_id(link):
+    """The 11-character video ID from any kind of YouTube link, or "" for no link."""
+    if not link:
+        return ""
+    found = re.search(r"(?:v=|youtu\.be/|embed/|shorts/)([\w-]{11})", link)
+    return found[1] if found else sys.exit(f"Not a YouTube link in data/releases.csv: {link}")
+
+
 def main():
     game = Path(sys.argv[1]) / "tf"
     english = read_english(game / "resource" / "tf_english.txt")
     words = lambda key: english.get(key.lstrip("#").lower(), "")
 
     with open(ROOT / "data" / "releases.csv", encoding="utf-8", newline="") as f:
-        updates = [{"date": r["date"], "name": r["update"], "maps": r["maps"].split()} for r in csv.DictReader(f)]
+        updates = [{"date": r["date"], "name": r["update"], "maps": r["maps"].split(), "video": youtube_id(r["video"])} for r in csv.DictReader(f)]
     release_date = {name: u["date"] for u in updates for name in u["maps"]}
 
     maps = []
@@ -138,7 +146,7 @@ def main():
     one_per_line = lambda rows: ",\n".join("  " + json.dumps(r, ensure_ascii=False) for r in rows)
     (ROOT / "js" / "map-data.js").write_text(
         "// Made by tools/build-map-data.py. Edit that script or data/releases.csv instead of this file.\n\n"
-        f"export const UPDATES = [\n{one_per_line([{'date': u['date'], 'name': u['name']} for u in updates])},\n];\n\n"
+        f"export const UPDATES = [\n{one_per_line([{'date': u['date'], 'name': u['name'], 'video': u['video']} for u in updates])},\n];\n\n"
         f"export const MAPS = [\n{one_per_line(maps)},\n];\n", encoding="utf-8", newline="\n")
     print(f"{len(maps)} maps in {len(updates)} updates")
 

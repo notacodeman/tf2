@@ -1,6 +1,7 @@
 // The draggable release timeline. Updates are evenly spaced rather than to scale, so close dates don't overlap.
 import { MAPS, UPDATES } from "./map-data.js";
 import { longDate } from "./dates.js";
+import { offerVideo } from "./video.js";
 
 // px between updates, wider for fingers. The track scrolls sideways when they don't all fit.
 const MIN_SPACING = matchMedia("(pointer: coarse)").matches ? 28 : 20;
@@ -64,6 +65,7 @@ export function createTimeline({ onPick, onDrag }) {
     handle.style.left = `${position(at)}px`;
     handle.classList.toggle("idle", i < 0);
     handle.setAttribute("aria-valuenow", at + 1);
+    offerVideo(updates[i]);
     if (i < 0) {
       handle.setAttribute("aria-valuetext", "All dates");
       $("readout").innerHTML = `<b>Every map, ${updates[0].date.slice(0, 4)} to ${updates.at(-1).date.slice(0, 4)}</b>`;

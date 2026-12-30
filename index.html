@@ -29,6 +29,7 @@
   <p class="readout" id="readout" aria-live="polite"></p>
   <p class="hint"><span class="how">Drag to see every map released by a date.</span>
     <span class="key"><i class="halloween"></i>Scream Fortress</span> <span class="key"><i class="smissmas"></i>Smissmas</span></p>
+  <a class="btn" id="watch" target="_blank" rel="noopener" hidden></a>
   <button type="button" class="btn" id="showAll" hidden>All dates</button>
   <div class="track-scroll" id="trackScroll">
     <div class="track" id="track">
@@ -76,6 +77,15 @@
   <p>Release dates from the <a href="https://wiki.teamfortress.com/wiki/List_of_maps" target="_blank" rel="noopener">Official TF2 Wiki</a>. Names, creators and pictures come from the game's own files.</p>
   <p>A fan project, not affiliated with Valve. Team Fortress 2 and its artwork belong to Valve and the maps' creators. <a href="https://github.com/notacodeman/tf2" target="_blank" rel="noopener">Source on GitHub</a></p>
 </footer>
+
+<dialog class="player" id="player" aria-labelledby="playerTitle">
+  <div class="player-top">
+    <h2 id="playerTitle"></h2>
+    <a id="playerLink" target="_blank" rel="noopener">Open on YouTube</a>
+    <button type="button" class="close" id="playerClose" aria-label="Close">&times;</button>
+  </div>
+  <div class="player-frame" id="playerFrame"></div>
+</dialog>
 
 <script type="module" src="js/app.js"></script>
 </body>
