@@ -70,7 +70,7 @@ export function createDetails(grid, { onChange, onPickMap, onPickDate }) {
         <dl>
           <dt>Released</dt><dd>${longDate(map.date)}<br><button type="button" class="link" data-date="${map.date}">${update || "See this update"}</button></dd>
           <dt>Made by</dt><dd>${map.community ? map.authors.join(", ") : "Valve"}</dd>
-          <dt>File name</dt><dd><code>${map.file}</code> <button type="button" class="link copy">Copy</button></dd>
+          <dt>File name</dt><dd><code>${map.file}</code></dd>
         </dl>
         ${versions.length ? `<h3>Other versions</h3><div class="versions">${versions.map(versionButton).join("")}</div>` : ""}
         <a class="btn" href="https://wiki.teamfortress.com/wiki/Special:Search?go=Go&search=${map.file}" target="_blank" rel="noopener">TF2 Wiki</a>
@@ -82,7 +82,7 @@ export function createDetails(grid, { onChange, onPickMap, onPickDate }) {
       <img src="${thumbPath(map)}" width="64" height="48" alt=""><span>${map.name}<small>${MODES[map.mode].name}</small></span>
     </button>`;
 
-  panel.addEventListener("click", async (e) => {
+  panel.addEventListener("click", (e) => {
     const button = e.target.closest("button");
     if (!button) return;
     if (button.classList.contains("close")) {
@@ -93,9 +93,6 @@ export function createDetails(grid, { onChange, onPickMap, onPickDate }) {
       onPickMap(button.dataset.file);
     } else if (button.dataset.date) {
       onPickDate(button.dataset.date);
-    } else if (button.classList.contains("copy")) {
-      await navigator.clipboard.writeText(openCard.dataset.file);
-      button.textContent = "Copied";
     }
   });
   document.addEventListener("keydown", (e) => {
