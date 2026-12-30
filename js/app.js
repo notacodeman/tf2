@@ -152,7 +152,14 @@ $("collapse").addEventListener("click", () => {
 });
 try { setCollapsed(Boolean(localStorage.getItem("collapsed"))); } catch {}
 
+// The filters stay on screen while scrolling, and their height varies, so an opened map's row stops just below them.
+function measureFilters() {
+  document.documentElement.style.setProperty("--filters-height", `${$("controls").offsetHeight}px`);
+}
+new ResizeObserver(measureFilters).observe($("controls"));
+
 buildModes();
 readAddress();
 showEverything();
+measureFilters();
 if (state.map) details.scrollIntoView();

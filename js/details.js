@@ -17,10 +17,10 @@ export function createDetails(grid, { onChange, onPickMap, onPickDate }) {
   // Goes after the last card in the row, so opening a map never leaves a gap in the grid.
   function place() {
     if (!openCard) return;
-    panel.remove();
-    const cards = [...grid.children];
+    const cards = [...grid.children].filter((el) => el !== panel);
     const rowEnd = Math.ceil((cards.indexOf(openCard) + 1) / columns()) * columns() - 1;
-    cards[Math.min(rowEnd, cards.length - 1)].after(panel);
+    const last = cards[Math.min(rowEnd, cards.length - 1)];
+    if (last.nextSibling !== panel) last.after(panel);
     const arrow = openCard.offsetLeft - grid.offsetLeft + openCard.offsetWidth / 2;
     panel.style.setProperty("--arrow", `${arrow}px`);
   }
@@ -47,7 +47,7 @@ export function createDetails(grid, { onChange, onPickMap, onPickDate }) {
   function toggle(map) {
     if (openCard?.dataset.file === map.file) return close();
     open(map);
-    panel.scrollIntoView({ block: "nearest" });
+    openCard.scrollIntoView({ block: "start" }); // puts the map's row at the top, just under the filters
   }
 
   function fill(map) {
