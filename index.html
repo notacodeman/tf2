@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TF2 Map Vault: every official Team Fortress 2 map</title>
+<meta name="description" content="Every official Team Fortress 2 map with its in-game picture, release date, game mode and creators, on a timeline from 2007 to today.">
+<meta name="theme-color" content="#1b150f">
+<meta property="og:title" content="TF2 Map Vault">
+<meta property="og:description" content="Every official Team Fortress 2 map, on a timeline from 2007 to today.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tf2.codeman.club/">
+<meta property="og:image" content="https://tf2.codeman.club/images/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231b150f'/%3E%3Cpath d='M16 5c-5 0-8.500 3.600-8.500 8.300C7.500 19.500 16 27 16 27s8.500-7.500 8.500-13.700C24.500 8.600 21 5 16 5z' fill='%23e0902c'/%3E%3Ccircle cx='16' cy='13.200' r='3.400' fill='%231b150f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto+Condensed:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="./"><span>TF2</span> Map Vault</a>
+  <a class="home" href="https://codeman.club">codeman.club</a>
+</header>
+
+<section class="timeline" aria-label="Release timeline">
+  <div class="timeline-top">
+    <p class="readout" id="readout" aria-live="polite"></p>
+    <button type="button" class="btn" id="showAll" hidden>Show all dates</button>
+  </div>
+  <div class="track-scroll" id="trackScroll">
+    <div class="track" id="track">
+      <div class="rail"></div>
+      <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Update" aria-valuemin="1"></div>
+    </div>
+  </div>
+  <p class="hint">Drag the marker or pick a dot to see what that update added. Bigger dots added more maps.
+    <span class="key"><i class="halloween"></i>Scream Fortress</span> <span class="key"><i class="smissmas"></i>Smissmas</span></p>
+</section>
+
+<div class="controls" id="controls">
+  <div class="fields">
+    <input type="search" id="search" placeholder="Search maps or creators" aria-label="Search maps or creators" autocomplete="off">
+    <select id="origin" aria-label="Made by">
+      <option value="">Any maker</option>
+      <option value="valve">Valve</option>
+      <option value="community">Community</option>
+    </select>
+    <select id="season" aria-label="Theme">
+      <option value="">Any theme</option>
+      <option value="none">Standard</option>
+      <option value="halloween">Halloween</option>
+      <option value="smissmas">Smissmas</option>
+    </select>
+    <select id="sort" aria-label="Sort by">
+      <option value="mode">By mode</option>
+      <option value="newest">Newest</option>
+      <option value="oldest">Oldest</option>
+      <option value="name">A to Z</option>
+    </select>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+  <div class="modes" id="modes" role="group" aria-label="Game mode"></div>
+</div>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <p>No maps match those filters.</p>
+    <button type="button" class="btn" id="clearFilters">Clear filters</button>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>Release dates from the <a href="https://wiki.teamfortress.com/wiki/List_of_maps" target="_blank" rel="noopener">Official TF2 Wiki</a>. Names, creators and pictures come from the game's own files.</p>
+  <p>A fan project, not affiliated with Valve. Team Fortress 2 and its artwork belong to Valve and the maps' creators. <a href="https://github.com/notacodeman/tf2-map-vault" target="_blank" rel="noopener">Source on GitHub</a></p>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

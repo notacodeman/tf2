@@ -1,0 +1,23 @@
+// The game modes, in the order the page lists them. `short` goes on the filter buttons and map cards.
+export const MODES = {
+  ctf: { name: "Capture the Flag", short: "CTF", color: "#5b9bd8", about: "Steal the other team's intelligence briefcase and carry it back to your own base." },
+  cp: { name: "Control Points", short: "CP", color: "#dd8a3c", about: "Both teams fight over the same line of points. Own all of them to win." },
+  ad: { name: "Attack / Defend", short: "A/D", color: "#cf5a4a", about: "BLU tries to take every objective before time runs out, and RED tries to hold them off." },
+  pl: { name: "Payload", short: "Payload", color: "#e3b53c", about: "BLU pushes a bomb cart along its track into RED's base. RED stops it." },
+  plr: { name: "Payload Race", short: "PL Race", color: "#d8a65c", about: "Both teams have a cart, and the first to push theirs to the end wins." },
+  koth: { name: "King of the Hill", short: "KOTH", color: "#79b356", about: "Hold one central point until your team's three-minute clock runs out." },
+  arena: { name: "Arena", short: "Arena", color: "#a3a09b", about: "One life per round and no respawns. The last team standing wins." },
+  pd: { name: "Player Destruction", short: "PD", color: "#b07ad0", about: "Collect what fallen players drop, then deliver it to score." },
+  mvm: { name: "Mann vs. Machine", short: "MvM", color: "#c98a4f", about: "A co-op team holds off waves of robots carrying a bomb, buying upgrades between waves." },
+  vsh: { name: "Versus Saxton Hale", short: "VSH", color: "#e07650", about: "Everyone against one player as Saxton Hale. A community-made mode." },
+  zi: { name: "Zombie Infection", short: "ZI", color: "#8fb04a", about: "Zombies turn the survivors they kill. Last until the timer ends. A community-made mode." },
+  mannpower: { name: "Mannpower", short: "Mannpower", color: "#d0619b", about: "Capture the Flag with grappling hooks and power-ups." },
+  medieval: { name: "Medieval Mode", short: "Medieval", color: "#a9a04e", about: "Attack / Defend with melee weapons and a few old-fashioned ranged ones." },
+  pass: { name: "PASS Time", short: "PASS", color: "#53b98a", about: "Carry, throw and catch a ball called the JACK into the other team's goal." },
+  sd: { name: "Special Delivery", short: "SD", color: "#4fa9bd", about: "Grab the Australium and ride the rocket's lift to load it." },
+  rd: { name: "Robot Destruction", short: "RD", color: "#6b8bd6", about: "Break the other team's robots for power cores, or steal their stash." },
+  tc: { name: "Territorial Control", short: "TC", color: "#4fb3a0", about: "Win small two-point battles to push the other team back to its base." },
+  tow: { name: "Tug of War", short: "ToW", color: "#d88860", about: "Both teams push one cart in opposite directions. A community-made mode." },
+  htf: { name: "Hold the Flag", short: "HTF", color: "#6cae7c", about: "Pick up the briefcase and keep hold of it for three minutes. A community-made mode." },
+  tr: { name: "Training", short: "Training", color: "#8595a5", about: "Single-player lessons on the basics of the game." },
+};
