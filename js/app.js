@@ -10,7 +10,7 @@ const grid = $("grid");
 const modeOrder = Object.keys(MODES);
 
 // Everything here is also in the address, so a filtered view can be shared.
-const DEFAULTS = { mode: "", q: "", origin: "", season: "", sort: "mode", date: "", map: "" };
+const DEFAULTS = { mode: "", q: "", origin: "", season: "", sort: "newest", date: "", map: "" };
 const state = { ...DEFAULTS };
 
 const details = createDetails(grid, {
@@ -18,15 +18,22 @@ const details = createDetails(grid, {
   onPickMap: showMap,
   onPickDate: (date) => { Object.assign(state, DEFAULTS, { date }); showEverything(); scrollToTop(); },
 });
-const timeline = createTimeline({ onPick: (date) => { state.date = date; state.map = ""; render(); } });
+const timeline = createTimeline({
+  onPick: (date) => { state.date = date; state.map = ""; render(); },
+  // Browsers limit how often the address can change, so it's only saved once the marker is dropped.
+  onDrag: (date) => { state.date = date; state.map = ""; render({ save: false }); },
+});
+
+// Cards are made once and reused, so pictures don't reload while the timeline is dragged.
+const cards = new Map(MAPS.map((map) => [map, mapCard(map, () => details.toggle(map))]));
 
 const plain = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const searchText = new Map(MAPS.map((m) => [m, plain([m.name, m.file, MODES[m.mode].name, ...m.authors].join(" "))]));
 
-// Mode is left out when counting how many maps each mode button would show.
+// A picked date shows everything released up to then. Mode is left out when counting how many maps each mode button would show.
 function matches(map, { ignoreMode = false } = {}) {
   if (!ignoreMode && state.mode && map.mode !== state.mode) return false;
-  if (state.date && map.date !== state.date) return false;
+  if (state.date && map.date > state.date) return false;
   if (state.origin && map.community !== (state.origin === "community")) return false;
   if (state.season && (map.season || "none") !== state.season) return false;
   return plain(state.q).split(/\s+/).every((word) => searchText.get(map).includes(word));
@@ -40,10 +47,11 @@ const SORTS = {
   name: byName,
 };
 
-function render() {
+function render({ save = true } = {}) {
   const shown = MAPS.filter((m) => matches(m)).sort(SORTS[state.sort]);
   details.close({ silent: true });
-  grid.replaceChildren(...shown.map((map) => mapCard(map, () => details.toggle(map))));
+  for (const map of shown) cards.get(map).classList.toggle("new", map.date === state.date);
+  grid.replaceChildren(...shown.map((map) => cards.get(map)));
   $("empty").hidden = shown.length > 0;
   $("count").textContent = shown.length === MAPS.length ? `${MAPS.length} maps` : `${shown.length} of ${MAPS.length} maps`;
   renderModes();
@@ -53,7 +61,7 @@ function render() {
     if (open) details.open(open);
     else state.map = "";
   }
-  saveToAddress();
+  if (save) saveToAddress();
 }
 
 function renderModes() {

@@ -44,6 +44,7 @@ button { cursor: pointer; }
 /* Timeline */
 .timeline { padding: 14px var(--side) 12px; background: #1e1812; border-bottom: 1px solid var(--rule); }
 .timeline-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; }
+.timeline-top .btn { flex: none; }
 .readout { margin: 0; line-height: 1.25; }
 .readout b { margin-right: 8px; font: 600 1.25rem/1.25 var(--display); color: var(--paper); }
 .readout span { display: inline-block; color: var(--muted); }
@@ -95,6 +96,10 @@ main { padding: 12px var(--side) 40px; min-height: 60vh; }
 .label small { font-size: .85rem; line-height: 1.3; color: #c9bba4; }
 .mode-tag { position: absolute; top: 5px; left: 5px; padding: 0 6px; border-radius: 3px; background: var(--mode); color: #14100c; font-size: .8rem; font-weight: 700; line-height: 1.45; }
 .card::after { content: ""; position: absolute; inset: 0; border: 3px solid transparent; }
+/* Maps added by the update picked on the timeline */
+.card.new::before { content: "New"; position: absolute; top: 5px; right: 5px; z-index: 1; padding: 0 6px; border-radius: 3px; background: var(--orange-bright); color: #14100c; font-size: .8rem; font-weight: 700; line-height: 1.45; }
+.card.new::after { border-color: var(--orange); }
+.card.new .label b, .card.new .label small { color: var(--orange-bright); }
 .card:hover::after, .card.open::after { border-color: var(--orange-bright); }
 .card:focus-visible { outline-offset: -3px; z-index: 1; }
 .empty { padding: 60px 16px; text-align: center; }
@@ -139,6 +144,8 @@ main { padding: 12px var(--side) 40px; min-height: 60vh; }
 
 /* Phones and small tablets */
 @media (max-width: 760px) {
+  .timeline-top { min-height: 86px; } /* room for the longest update name and date, so the timeline doesn't jump while dragging */
+  .readout b { font-size: 1.1rem; }
   .fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fields input { grid-column: 1 / 3; font-size: 16px; }
   .fields select { width: 100%; padding: 0 4px; font-size: 16px; }

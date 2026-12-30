@@ -28,7 +28,7 @@
 <section class="timeline" aria-label="Release timeline">
   <div class="timeline-top">
     <p class="readout" id="readout" aria-live="polite"></p>
-    <button type="button" class="btn" id="showAll" hidden>Show all dates</button>
+    <button type="button" class="btn" id="showAll" hidden>All dates</button>
   </div>
   <div class="track-scroll" id="trackScroll">
     <div class="track" id="track">
@@ -36,7 +36,7 @@
       <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Update" aria-valuemin="1"></div>
     </div>
   </div>
-  <p class="hint">Drag the marker or pick a dot to see what that update added. Bigger dots added more maps.
+  <p class="hint">Drag the marker or pick a dot to see every map released by then, with that update's new maps highlighted. Bigger dots added more maps.
     <span class="key"><i class="halloween"></i>Scream Fortress</span> <span class="key"><i class="smissmas"></i>Smissmas</span></p>
 </section>
 
@@ -55,9 +55,9 @@
       <option value="smissmas">Smissmas</option>
     </select>
     <select id="sort" aria-label="Sort by">
-      <option value="mode">By mode</option>
       <option value="newest">Newest</option>
       <option value="oldest">Oldest</option>
+      <option value="mode">By mode</option>
       <option value="name">A to Z</option>
     </select>
     <span class="count" id="count" aria-live="polite"></span>

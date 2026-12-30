@@ -9,11 +9,11 @@ const DOT_SIZES = [9, 21]; // px, for one map up to the biggest update
 
 const $ = (id) => document.getElementById(id);
 
-export function createTimeline({ onPick }) {
+export function createTimeline({ onPick, onDrag }) {
   const track = $("track");
   const scroller = $("trackScroll");
   const handle = $("handle");
-  const updates = UPDATES.map((u) => ({ ...u, count: MAPS.filter((m) => m.date === u.date).length }));
+  const updates = UPDATES.map((u) => ({ ...u, count: MAPS.filter((m) => m.date === u.date).length, total: MAPS.filter((m) => m.date <= u.date).length }));
   const most = Math.max(...updates.map((u) => u.count));
   let spacing = MIN_SPACING;
   let picked = -1;
@@ -58,7 +58,7 @@ export function createTimeline({ onPick }) {
   }
   for (const y of years) y.label.dataset.year = y.label.textContent;
 
-  // Moves the marker and describes the update, without filtering the maps yet. With nothing picked it waits at the end.
+  // Moves the marker and describes the update. With nothing picked it waits at the end.
   function mark(i) {
     const at = i < 0 ? updates.length - 1 : i;
     handle.style.left = `${position(at)}px`;
@@ -69,9 +69,9 @@ export function createTimeline({ onPick }) {
       handle.setAttribute("aria-valuetext", "All dates");
       $("readout").innerHTML = `<b>Every map, ${updates[0].date.slice(0, 4)} to ${updates.at(-1).date.slice(0, 4)}</b>`;
     } else {
-      const { name, date, count } = updates[i];
+      const { name, date, count, total } = updates[i];
       handle.setAttribute("aria-valuetext", `${longDate(date)}, ${name}`);
-      $("readout").innerHTML = `<b>${name || "Patch"}</b> <span>${longDate(date)}, ${maps(count)}</span>`;
+      $("readout").innerHTML = `<b>${name || "Patch"}</b> <span>${longDate(date)}: ${count} new, ${total} total</span>`;
     }
   }
 
@@ -99,14 +99,14 @@ export function createTimeline({ onPick }) {
   handle.addEventListener("pointermove", (e) => {
     if (!dragging) return;
     const i = nearest(e.clientX);
-    if (i !== hovered) mark(hovered = i);
+    if (i !== hovered) onDrag(updates[hovered = i].date);
     keepInView(i);
   });
   const drop = (e) => {
     if (!dragging) return;
     dragging = false;
     if (e.type === "pointerup") pick(nearest(e.clientX));
-    else mark(picked);
+    else if (hovered >= 0) pick(hovered);
     hovered = -1;
   };
   handle.addEventListener("pointerup", drop);
