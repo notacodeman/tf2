@@ -139,6 +139,19 @@ for (const id of ["origin", "season", "sort"]) {
 }
 $("clearFilters").addEventListener("click", () => { Object.assign(state, DEFAULTS, { sort: state.sort }); showEverything(); });
 
+// The collapsed top is remembered in this browser. Storage can be blocked, and then it just starts open.
+function setCollapsed(collapsed) {
+  document.body.classList.toggle("collapsed", collapsed);
+  $("collapse").setAttribute("aria-expanded", !collapsed);
+  $("collapse").querySelector(".word").textContent = collapsed ? "Expand" : "Collapse";
+}
+$("collapse").addEventListener("click", () => {
+  const collapsed = !document.body.classList.contains("collapsed");
+  setCollapsed(collapsed);
+  try { localStorage.setItem("collapsed", collapsed ? "1" : ""); } catch {}
+});
+try { setCollapsed(Boolean(localStorage.getItem("collapsed"))); } catch {}
+
 buildModes();
 readAddress();
 showEverything();

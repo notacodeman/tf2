@@ -1,6 +1,6 @@
-// The draggable release timeline. Updates are evenly spaced rather than to scale, so every date has room for its label.
+// The draggable release timeline. Updates are evenly spaced rather than to scale, so close dates don't overlap.
 import { MAPS, UPDATES } from "./map-data.js";
-import { longDate, shortDate } from "./dates.js";
+import { longDate } from "./dates.js";
 
 // px between updates, wider for fingers. The track scrolls sideways when they don't all fit.
 const MIN_SPACING = matchMedia("(pointer: coarse)").matches ? 28 : 20;
@@ -30,7 +30,7 @@ export function createTimeline({ onPick, onDrag }) {
     dot.className = `stop ${kind(update.name)}`;
     dot.title = `${update.name || "Patch"}, ${longDate(update.date)}: ${maps(update.count)}`;
     const size = DOT_SIZES[0] + (DOT_SIZES[1] - DOT_SIZES[0]) * Math.sqrt((update.count - 1) / (most - 1));
-    dot.innerHTML = `<i style="width:${size}px;height:${size}px"></i><span>${shortDate(update.date)}</span>`;
+    dot.innerHTML = `<i style="width:${size}px;height:${size}px"></i>`;
     dot.addEventListener("click", () => pick(i));
     return dot;
   });
@@ -64,7 +64,6 @@ export function createTimeline({ onPick, onDrag }) {
     handle.style.left = `${position(at)}px`;
     handle.classList.toggle("idle", i < 0);
     handle.setAttribute("aria-valuenow", at + 1);
-    dots.forEach((dot, n) => dot.classList.toggle("picked", n === i));
     if (i < 0) {
       handle.setAttribute("aria-valuetext", "All dates");
       $("readout").innerHTML = `<b>Every map, ${updates[0].date.slice(0, 4)} to ${updates.at(-1).date.slice(0, 4)}</b>`;

@@ -5,4 +5,3 @@ const format = (options) => {
 };
 
 export const longDate = format({ year: "numeric", month: "long", day: "numeric" });
-export const shortDate = format({ month: "short", day: "numeric" });

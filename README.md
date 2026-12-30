@@ -3,6 +3,7 @@
 Every official Team Fortress 2 map in one grid, with its in-game picture, release date, game mode and creators.
 
 - **Timeline**: drag the marker or pick a dot to see every map released up to that update, with its new maps highlighted. Updates are evenly spaced, not to scale.
+- **Collapse**: hides the timeline and mode buttons to leave more room for maps. A date or mode in use stays visible.
 - **Filters**: game mode, Valve or community, Halloween or Smissmas, and a search that covers map names, file names and creators.
 - **Map details**: click a map for its photos, creators, the update it came in, and other versions of the same map.
 - **Shareable**: filters and the open map are kept in the address (`?mode=koth&season=halloween`, `?map=pl_upward`).
