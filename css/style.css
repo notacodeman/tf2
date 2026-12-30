@@ -75,14 +75,6 @@ button { cursor: pointer; }
 .collapsed .mode:not([aria-pressed="true"]), .collapsed .mode[data-mode=""] { display: none; }
 .collapsed .modes:has([data-mode=""][aria-pressed="true"]) { display: none; }
 
-/* Update video player */
-.player { width: min(1100px, 94vw, calc((100dvh - 110px) * 16 / 9)); max-width: none; padding: 0; background: var(--panel); border: 2px solid var(--orange); color: var(--text); }
-.player::backdrop { background: rgba(0, 0, 0, .8); }
-.player-top { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; padding: 10px 52px 10px 14px; }
-.player-top h2 { margin: 0; font: 600 1.15rem/1.25 var(--display); color: var(--paper); }
-.player-frame { aspect-ratio: 16 / 9; background: #000; }
-.player-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
-
 /* Filters */
 .controls { position: sticky; top: 0; z-index: 10; padding: 7px var(--side); background: var(--bg); border-bottom: 1px solid var(--rule); }
 .fields { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -154,6 +146,13 @@ main:has(.details) { padding-bottom: 60vh; } /* room for the last rows to reach 
 .versions button:hover { border-color: var(--orange-bright); }
 .versions small { display: block; color: var(--muted); }
 
+/* Update video: the same panel, dropped down under the timeline */
+.video-area { padding: 1px var(--side) 0; background: #1e1812; border-bottom: 1px solid var(--rule); }
+.details.video { grid-template-columns: minmax(0, clamp(320px, (100dvh - 230px) * 16 / 9, 1000px)) minmax(160px, 1fr); padding: 16px; }
+.video-frame { aspect-ratio: 16 / 9; background: #000; }
+.video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.video .info p { margin: 4px 0 16px; color: var(--muted); }
+
 .footer { padding: 20px var(--side) 36px; border-top: 1px solid var(--rule); font-size: .95rem; color: var(--muted); }
 .footer p { margin: 0 0 6px; }
 
@@ -182,6 +181,9 @@ main:has(.details) { padding-bottom: 60vh; } /* room for the last rows to reach 
   .mode { padding-block: 5px; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
   .details { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
+  .details.video { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .video .info { order: -1; } /* title first, so the close button isn't over the video */
+  .video .info p { margin-bottom: 8px; }
   .photo img { max-height: 320px; }
   .photo .taped { width: 260px; }
 }
